@@ -15,6 +15,13 @@ export interface ChangelogRelease {
 
 export const changelog: ChangelogRelease[] = [
   {
+    date: '2026-12-01',
+    title: 'Madhapur attendance radius 150 m',
+    entries: [
+      { type: 'improvement', description: 'Madhapur office attendance now works within 150 m (was 500 m), and the attendance screen shows the same 150 m. Migration 0106 applies the same rule on the server.' },
+    ],
+  },
+  {
     date: '2026-11-25',
     title: 'Opening animation',
     entries: [
