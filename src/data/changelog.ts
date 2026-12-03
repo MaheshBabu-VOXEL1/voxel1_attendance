@@ -15,6 +15,15 @@ export interface ChangelogRelease {
 
 export const changelog: ChangelogRelease[] = [
   {
+    date: '2026-12-03',
+    title: 'AI assistant can create and change tasks',
+    entries: [
+      { type: 'feature', description: "Kesari can now tell the Daily assistant what to do: create many tasks in one message, change a task's priority or due date, move a task to another person, or add a calendar event. It asks for anything missing (person, project, date), then shows what it will do with Confirm and Cancel. Nothing changes until Confirm, and everything runs with Kesari's own login and the normal database rules." },
+      { type: 'feature', description: 'The assistant also answers which leave requests are pending (and who they wait for), who has not checked in, and who has overdue tasks. It cannot approve leave.' },
+      { type: 'improvement', description: 'Migration 0107 adds manager_reassign_task so a manager can move any task (not only ones they created) to another active person.' },
+    ],
+  },
+  {
     date: '2026-12-01',
     title: 'Madhapur attendance radius 150 m',
     entries: [

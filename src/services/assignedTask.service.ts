@@ -152,6 +152,17 @@ export const assignedTaskService = {
     if (error) throw new Error(error.message);
     return data;
   },
+  /** Any manager or admin: move a task to another person (status, date and priority stay). */
+  async reassign(taskId: string, employeeId: string): Promise<AssignedTask> {
+    const { data, error } = await supabase.rpc('manager_reassign_task', { p_task_id: taskId, p_employee_id: employeeId });
+    if (error) throw new Error(error.message);
+    return data;
+  },
+  async get(taskId: string): Promise<AssignedTask> {
+    const { data, error } = await supabase.from('assigned_tasks').select('*').eq('id', taskId).single();
+    if (error || !data) throw new Error('Task not found');
+    return data as AssignedTask;
+  },
   async managerDelete(taskId: string): Promise<void> {
     const { error } = await supabase.rpc('manager_delete_task', { p_task_id: taskId });
     if (error) throw new Error(error.message);
