@@ -21,6 +21,7 @@ export const changelog: ChangelogRelease[] = [
       { type: 'feature', description: 'With the Voxel1 Android app 1.0.6 and location set to "Allow all the time", staff are checked in automatically when they reach an office radius, with no tap needed. Late still applies after the office start time plus grace.' },
       { type: 'feature', description: 'Going out of the radius is allowed for up to 2 hours, and the lunch break (1:00–3:30 pm) does not count. Coming back in time keeps the same session. Anyone away longer is checked out automatically at the moment they left, and checked in again when they return.' },
       { type: 'improvement', description: 'Auto check-in only happens on working days within office hours, ignores very rough locations, and skips people on leave. The employee home shows an "Auto check-in" card with the time to be back by. Manual Check in / Check out still works on the website and iPhone.' },
+      { type: 'feature', description: 'When someone goes out of the office radius while checked in, only that person gets a phone notification: "You are out of the office radius — you left at 11:05 am, come back by 3:35 pm or you will be checked out automatically." Managers are not notified (migration 0109).' },
       { type: 'security', description: 'Migration 0108: each phone gets its own token (only a hash is stored), the database makes every check-in and check-out decision, and signing out stops tracking on that phone.' },
     ],
   },
