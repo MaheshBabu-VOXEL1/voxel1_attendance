@@ -18,6 +18,9 @@ export const supabase: SupabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON
   ...(isOfflineMode ? { global: { fetch: offlineFetch } } : {}),
 });
 
+/** Server address and public (anon) key, for the Android app's background location reports. */
+export const supabasePublicEndpoint = { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY };
+
 export const isSupabaseConfigured = (): boolean =>
   Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 

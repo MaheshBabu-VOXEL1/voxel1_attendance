@@ -237,3 +237,18 @@ h3{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
  min-height:100dvh; .ttl{overflow-wrap:anywhere;white-space:pre-wrap} .search input{min-width:0} button:disabled{opacity:.45;cursor:wait} dialog.sheet{border:0;width:100%;color:var(--ink);top:auto} dialog::backdrop{background:rgba(15,23,38,.42)} }
+
+/* Automatic check-in card (Android app only) */
+.auto-att{margin-top:10px;display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.auto-att.on{background:var(--ok-bg);border-color:transparent}
+.auto-att.needs-permission{background:var(--warn-bg);border-color:transparent}
+.auto-ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--info-bg);color:var(--info)}
+.auto-att.on .auto-ic{background:var(--surface);color:var(--ok)}
+.auto-att.needs-permission .auto-ic{background:var(--surface);color:var(--warn)}
+.auto-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.auto-t b{font-size:14.5px;font-weight:700;color:var(--ink)}
+.auto-t span{font-size:12.5px;line-height:1.45;color:var(--muted)}
+.auto-att.on .auto-t span{color:var(--ok)}
+.auto-att.needs-permission .auto-t span{color:var(--warn)}
+.auto-t .auto-err{color:var(--bad)}
+.employee-day .auto-btn{flex:none;align-self:center;background:#1E7A4A;border-color:#1E7A4A;color:#fff}

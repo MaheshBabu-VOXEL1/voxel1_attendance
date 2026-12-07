@@ -15,6 +15,16 @@ export interface ChangelogRelease {
 
 export const changelog: ChangelogRelease[] = [
   {
+    date: '2026-12-07',
+    title: 'Automatic check-in and check-out (Android app 1.0.6)',
+    entries: [
+      { type: 'feature', description: 'With the Voxel1 Android app 1.0.6 and location set to "Allow all the time", staff are checked in automatically when they reach an office radius, with no tap needed. Late still applies after the office start time plus grace.' },
+      { type: 'feature', description: 'Going out of the radius is allowed for up to 2 hours, and the lunch break (1:00–3:30 pm) does not count. Coming back in time keeps the same session. Anyone away longer is checked out automatically at the moment they left, and checked in again when they return.' },
+      { type: 'improvement', description: 'Auto check-in only happens on working days within office hours, ignores very rough locations, and skips people on leave. The employee home shows an "Auto check-in" card with the time to be back by. Manual Check in / Check out still works on the website and iPhone.' },
+      { type: 'security', description: 'Migration 0108: each phone gets its own token (only a hash is stored), the database makes every check-in and check-out decision, and signing out stops tracking on that phone.' },
+    ],
+  },
+  {
     date: '2026-12-03',
     title: 'AI assistant can create and change tasks',
     entries: [

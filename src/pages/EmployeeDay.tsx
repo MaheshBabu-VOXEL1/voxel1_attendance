@@ -21,6 +21,7 @@ import AccountModeSwitch from '../components/AccountModeSwitch';
 import StuckNoteDialog from '../components/tasks/StuckNoteDialog';
 import TaskCommentsDialog from '../components/tasks/TaskCommentsDialog';
 import DoneNoteDialog from '../components/tasks/DoneNoteDialog';
+import AutoAttendanceCard from '../components/attendance/AutoAttendanceCard';
 
 const date = (s: string) => new Date(`${s}T12:00:00`);
 const short = (s: string) => date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
@@ -238,6 +239,7 @@ export default function EmployeeDay({ user, onNavigate }: { user: any; onNavigat
     <main className="wrap">
       <section className="hero" aria-labelledby="dayTitle"><h1 id="dayTitle">{date(today).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' })}</h1>
         <div className="att"><div className="att-l"><span className={`dot${active ? '' : ' off'}`} /><div><b>{!ready ? 'Loading attendance…' : active ? 'Checked in' : attendance?.checkOut ? 'Checked out' : 'Not checked in'}</b><span>{punchTime ? `at ${punchTimeLabel(punchTime)}` : leaveToday ? 'On leave today · checking in gives the day back' : 'Start your day'}</span><button ref={apply} className="linkbtn al" onClick={showLeave} disabled={!ready || !canWrite}>Apply leave</button></div></div><button className={`btn att-btn ${active ? 'leave-btn' : 'in'}`} disabled={!ready || !canWrite} onClick={() => onNavigate(active ? 'attendance-finish' : 'attendance-quick-office')}>{active ? 'Check out' : 'Check in'}</button></div>
+        <AutoAttendanceCard employeeId={user.id} />
       </section>
       {!!shownAnn.length && <section className="ann" aria-label="Announcements">{shownAnn.map(a => <div className="ann-i" key={a.id}><span className="mic"><AnnouncementIcon size={18} /></span><div className="t"><span>Announcement</span><time className="ann-when" dateTime={a.event_time ? `${a.event_date}T${a.event_time.slice(0, 5)}` : a.event_date}>{date(a.event_date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}{a.event_time ? ` · ${punchTimeLabel(a.event_time)}` : ''}</time><p>{a.title}</p></div><button type="button" className="ann-x" aria-label="Close announcement" onClick={() => hideAnnouncement(a.id)}><X size={18} aria-hidden="true" /></button></div>)}</section>}
       {error && <p className="err" role="alert">{error}</p>}

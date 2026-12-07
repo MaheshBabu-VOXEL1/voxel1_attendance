@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { supabase } from './supabase';
+import { autoAttendanceService } from './autoAttendance.service';
 import { NotificationRow, openPushTarget, targetFromNotification } from './pushTarget';
 
 let token: string | undefined;
@@ -58,6 +59,8 @@ export async function startNativePush(userId: string): Promise<() => void> {
 
 export async function unregisterNativePush(): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
+  // Signing out also stops automatic check-in / check-out on this phone.
+  await autoAttendanceService.disable();
   generation++;
   currentUser = undefined;
   await pendingSave;
