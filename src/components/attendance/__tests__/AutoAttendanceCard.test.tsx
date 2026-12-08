@@ -1,27 +1,27 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { writeFileSync } from 'node:fs';
-import AutoAttendanceCard, { backByTime } from '../AutoAttendanceCard';
+import AutoAttendanceCard from '../AutoAttendanceCard';
+import { lunchCreditMinutes } from '../../../utils/lunchCredit';
 
 const mocks = vi.hoisted(() => ({ getState: vi.fn(), enable: vi.fn(), openSettings: vi.fn() }));
 vi.mock('../../../services/autoAttendance.service', () => ({ autoAttendanceService: mocks }));
 
-const at = (hm: string) => { const [h, m] = hm.split(':').map(Number); return new Date(2026, 11, 7, h, m); };
+const m = (hm: string) => { const [h, mm] = hm.split(':').map(Number); return h * 60 + mm; };
 
-describe('backByTime (2 hours away, lunch 13:00–15:30 not counted)', () => {
+describe('lunchCreditMinutes (gap between two sessions, lunch 13:00–15:30)', () => {
   it.each([
-    ['10:00', '12:00'], // before lunch, no overlap
-    ['11:30', '16:00'], // 1.5 h before lunch + 0.5 h after
-    ['12:00', '16:30'],
-    ['13:10', '17:30'], // left during lunch: 2 h from 15:30
-    ['15:40', '17:40'], // after lunch
-  ])('away since %s → back by %s', (away, back) => {
-    expect(backByTime(at(away))).toBe(back);
+    ['13:00', '15:30', 150], // whole lunch out, came back
+    ['12:40', '14:10', 70],  // left before lunch: only 13:00–14:10 counts
+    ['13:20', '16:00', 130], // came back after lunch ended: 13:20–15:30
+    ['11:00', '11:45', 0],   // morning errand: no lunch credit
+    ['16:00', '17:00', 0],   // after lunch
+  ])('out %s, back %s → %i min', (out, back, credit) => {
+    expect(lunchCreditMinutes(m(out), m(back))).toBe(credit);
   });
 });
 
 describe('AutoAttendanceCard', () => {
-  beforeEach(() => { Object.values(mocks).forEach(m => m.mockReset()); });
+  beforeEach(() => { Object.values(mocks).forEach(fn => fn.mockReset()); });
 
   it('renders nothing outside the Android app', async () => {
     mocks.getState.mockResolvedValue({ kind: 'unavailable' });
@@ -35,8 +35,10 @@ describe('AutoAttendanceCard', () => {
     mocks.enable.mockResolvedValue({ kind: 'on', native: {}, awaySince: null });
     render(<AutoAttendanceCard employeeId="e1" />);
     expect(await screen.findByText(/even when the app is closed/)).toBeTruthy();
+    expect(screen.getByText(/check you out when you leave it/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
     expect(await screen.findByText('Auto check-in is on')).toBeTruthy();
+    expect(screen.getByText(/Lunch time \(1:00–3:30 pm\) still counts/)).toBeTruthy();
     expect(mocks.enable).toHaveBeenCalledWith('e1');
   });
 
@@ -46,23 +48,5 @@ describe('AutoAttendanceCard', () => {
     render(<AutoAttendanceCard employeeId="e1" />);
     fireEvent.click(await screen.findByRole('button', { name: 'Allow' }));
     await waitFor(() => expect(mocks.openSettings).toHaveBeenCalled());
-  });
-
-  it('shows when an away person must be back', async () => {
-    mocks.getState.mockResolvedValue({ kind: 'on', native: {}, awaySince: at('11:30').toISOString() });
-    render(<AutoAttendanceCard employeeId="e1" />);
-    expect(await screen.findByText(/Come back by 4:00 pm, or you will be checked out at 11:30 am/)).toBeTruthy();
-  });
-
-  it('dumps each state for a visual check', async () => {
-    const out: string[] = [];
-    for (const s of [{ kind: 'off' }, { kind: 'needs-permission', native: {} }, { kind: 'on', native: {}, awaySince: null }, { kind: 'on', native: {}, awaySince: at('13:10').toISOString() }]) {
-      mocks.getState.mockResolvedValue(s);
-      const { container, unmount } = render(<AutoAttendanceCard employeeId="e1" />);
-      await waitFor(() => expect(container.querySelector('.auto-att')).toBeTruthy());
-      out.push(container.innerHTML);
-      unmount();
-    }
-    if (process.env.AUTO_CARD_DUMP) writeFileSync(process.env.AUTO_CARD_DUMP, out.join('\n'));
   });
 });

@@ -21,6 +21,7 @@ import './ManagerApp.css';
 import AccountModeSwitch from '../components/AccountModeSwitch';
 import StuckNoteDialog from '../components/tasks/StuckNoteDialog';
 import TodayTeamTasks from '../components/tasks/TodayTeamTasks';
+import { lunchCreditMinutes } from '../utils/lunchCredit';
 import { RecurrencePicker, RecurrenceDays, RepeatButton, recurrenceLabel } from '../components/tasks/RecurrencePicker';
 
 /* Manager app: Tasks / Leaves / Attendance / Calendar, built from the voxel1-manager.html design on live data. */
@@ -1052,9 +1053,11 @@ export default function ManagerApp({ user, onNavigate }: { user: User; onNavigat
       const open = rs.some(r => !r.checkOut), inM = toMin(rs[0].checkIn)!;
       const outM = open ? undefined : Math.max(...rs.map(r => toMin(r.checkOut) ?? 0));
       // Merge overlapping sessions (e.g. duplicate open check-ins) so the same minutes are never counted twice.
+      // A gap between sessions over the lunch break (out for lunch, then back) still counts that lunch time.
       let worked = 0, endM = -1;
       for (const r of rs) {
         const a = toMin(r.checkIn)!, b = r.checkOut ? toMin(r.checkOut)! : d === T0 ? nowM : a;
+        if (endM >= 0 && a > endM) worked += lunchCreditMinutes(endM, a);
         const s = Math.max(a, endM);
         if (b > s) worked += b - s;
         endM = Math.max(endM, b);
