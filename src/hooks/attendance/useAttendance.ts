@@ -102,6 +102,15 @@ export const useAttendance = (user: any, onFinish?: () => void) => {
             punchStatus = 'LATE';
           }
         }
+
+        // Late is decided by the day's first check-in only: coming back after lunch or an
+        // auto check-out (leaving the office) is not a late arrival.
+        if (punchStatus === 'LATE') {
+          try {
+            const todays = await hrService.getAttendance({ employeeId: user.id, since: today, until: today });
+            if (todays.some(r => r.date === today && r.checkIn && r.checkIn !== '-')) punchStatus = 'PRESENT';
+          } catch { /* keep LATE if today's sessions can't be read */ }
+        }
         
         await hrService.saveAttendance({
           id: '', 

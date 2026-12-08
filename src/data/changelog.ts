@@ -16,6 +16,14 @@ export interface ChangelogRelease {
 export const changelog: ChangelogRelease[] = [
   {
     date: '2026-12-08',
+    title: 'Late is decided by the first check-in of the day',
+    entries: [
+      { type: 'fix', description: 'Coming back after an auto check-out (or lunch) and checking in again no longer marks the person Late; only the day's first check-in counts.' },
+      { type: 'fix', description: 'Manager attendance list shows Late only when the first check-in of the day was late, not when a later re-check-in was.' },
+    ],
+  },
+  {
+    date: '2026-12-08',
     title: 'Auto attendance: check out on leaving, check in on return',
     entries: [
       { type: 'feature', description: 'New rule: leaving the office radius checks you out at once, and coming back checks you in again — no more 2-hour away allowance. You get "You were checked out automatically" and "Welcome back" notices; managers only hear about the first check-in of the day (migration 0113).' },

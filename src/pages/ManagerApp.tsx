@@ -1062,7 +1062,8 @@ export default function ManagerApp({ user, onNavigate }: { user: User; onNavigat
         if (b > s) worked += b - s;
         endM = Math.max(endM, b);
       }
-      const late = rs.some(r => r.status === 'LATE') || inM > lateAfter();
+      // Late is decided by the day's first check-in only (a later re-check-in is not a late arrival).
+      const late = rs[0].status === 'LATE' || inM > lateAfter();
       const k = open && d === T0 ? 'in' : 'done';
       return { k, inM, outM, late, worked, short: k === 'done' && !open && worked < 480 };
     }

@@ -170,6 +170,23 @@ describe('manager app', () => {
     expect(divya.textContent).toMatch(/1h 0[01]m/); // not 1h 55m
   });
 
+  it('decides Late from the first check-in only, not a later re-check-in', async () => {
+    const now = new Date(), nowM = now.getHours() * 60 + now.getMinutes();
+    if (nowM < 10) return;
+    const at = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    vi.mocked(hrService.getHolidays).mockResolvedValueOnce([]);
+    vi.mocked(hrService.getAttendance).mockImplementation(async (o: any) => o?.employeeId ? [] : [
+      { id: 'a1', employeeId: 'e1', date: today, checkIn: '00:01', checkOut: '00:02', status: 'PRESENT' } as any,
+      { id: 'a2', employeeId: 'e1', date: today, checkIn: at(nowM - 5), status: 'LATE' } as any,
+    ]);
+    render(<ManagerApp user={user} onNavigate={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Attendance/ }));
+    const table = await screen.findByRole('table');
+    const divya = within(table).getAllByRole('row').find(r => r.textContent!.includes('Divya Kallepalli'))!;
+    expect(divya.textContent).toContain('Working');
+    expect(divya.textContent).not.toMatch(/Late/);
+  });
+
   it('moves to the previous day from the attendance table', async () => {
     render(<ManagerApp user={user} onNavigate={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: /^Attendance/ }));
