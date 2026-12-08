@@ -16,6 +16,14 @@ export interface ChangelogRelease {
 export const changelog: ChangelogRelease[] = [
   {
     date: '2026-12-08',
+    title: 'Auto check-out: right time when leaving the office',
+    entries: [
+      { type: 'fix', description: 'When a phone first reports someone just past the office edge and the next report confirms they left, the check-out uses the first time (it used to wait for the 15-minute check and record that later time).' },
+      { type: 'improvement', description: 'A sharp GPS fix (under 45 m accuracy) checks out with a smaller margin (from 30 m past the edge); rough fixes keep the 100–300 m margin so GPS drift indoors cannot check anyone out.' },
+    ],
+  },
+  {
+    date: '2026-12-08',
     title: 'Late is decided by the first check-in of the day',
     entries: [
       { type: 'fix', description: 'Coming back after an auto check-out (or lunch) and checking in again no longer marks the person Late; only the day's first check-in counts.' },
