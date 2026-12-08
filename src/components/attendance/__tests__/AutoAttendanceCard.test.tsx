@@ -38,7 +38,7 @@ describe('AutoAttendanceCard', () => {
     expect(screen.getByText(/check you out when you leave it/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
     expect(await screen.findByText('Auto check-in is on')).toBeTruthy();
-    expect(screen.getByText(/Lunch time \(1:00–3:30 pm\) still counts/)).toBeTruthy();
+    expect(screen.getByText('You are checked in and checked out automatically.')).toBeTruthy();
     expect(mocks.enable).toHaveBeenCalledWith('e1');
   });
 

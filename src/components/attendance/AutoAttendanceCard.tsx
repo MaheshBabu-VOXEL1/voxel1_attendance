@@ -51,7 +51,7 @@ export default function AutoAttendanceCard({ employeeId, onChange }: { employeeI
       </>}
       {state.kind === 'on' && <>
         <b>Auto check-in is on</b>
-        <span>You are checked in when you reach the office and checked out when you leave. Lunch time (1:00–3:30 pm) still counts when you come back.</span>
+        <span>You are checked in and checked out automatically.</span>
       </>}
       {err && <span className="auto-err" role="alert">{err}</span>}
     </div>
