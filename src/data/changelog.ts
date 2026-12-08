@@ -15,6 +15,14 @@ export interface ChangelogRelease {
 
 export const changelog: ChangelogRelease[] = [
   {
+    date: '2026-12-08',
+    title: 'Auto attendance: no false "away" from GPS drift',
+    entries: [
+      { type: 'fix', description: 'Phone GPS inside a building can jump 100–300 m, which marked a person "away" (and sent "You are out of the office radius") while they were at their desk. Now someone is only marked away when the phone is clearly outside: beyond the office radius plus the GPS error margin (at least 100 m). Checking in still needs the normal radius (migration 0112).' },
+      { type: 'improvement', description: 'Each location report from the phone is kept for 14 days (geo_events) so auto check-in problems can be looked into.' },
+    ],
+  },
+  {
     date: '2026-12-07',
     title: 'Automatic check-in and check-out (Android app 1.0.6)',
     entries: [
