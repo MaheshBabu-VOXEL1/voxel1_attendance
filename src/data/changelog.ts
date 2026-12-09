@@ -15,6 +15,14 @@ export interface ChangelogRelease {
 
 export const changelog: ChangelogRelease[] = [
   {
+    date: '2026-12-09',
+    title: 'Task notification for the person it is assigned to',
+    entries: [
+      { type: 'improvement', description: 'When a manager assigns (or reassigns) a task, the person gets their own phone notification: "New task from Ravi — Ravi assigned you a task: … · Project: … · Due 10 Dec". High-priority tasks are sent as high priority (migration 0115).' },
+      { type: 'fix', description: 'A manager who is given a task gets one notification instead of two (the manager feed no longer repeats it to them).' },
+    ],
+  },
+  {
     date: '2026-12-08',
     title: 'Auto check-out: right time when leaving the office',
     entries: [
