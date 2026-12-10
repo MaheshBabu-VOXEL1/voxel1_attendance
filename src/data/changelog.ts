@@ -15,6 +15,13 @@ export interface ChangelogRelease {
 
 export const changelog: ChangelogRelease[] = [
   {
+    date: '2026-12-10',
+    title: 'Time away counts in the day total',
+    entries: [
+      { type: 'improvement', description: 'When someone leaves the office (lunch, tea, an errand) and comes back the same day, the whole time away now counts in their total hours, not only lunch time. The day runs from the first check-in to the last check-out.' },
+    ],
+  },
+  {
     date: '2026-12-09',
     title: 'Task notification for the person it is assigned to',
     entries: [
