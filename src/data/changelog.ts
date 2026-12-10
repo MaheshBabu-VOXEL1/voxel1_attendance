@@ -16,6 +16,13 @@ export interface ChangelogRelease {
 export const changelog: ChangelogRelease[] = [
   {
     date: '2026-12-10',
+    title: 'No false auto check-out while in the office',
+    entries: [
+      { type: 'fix', description: 'A rough phone location (Wi-Fi / mobile towers, common indoors) no longer checks out someone who is still in the office. It needs a sharp GPS reading outside, a reading over 1 km away, or a second reading at a different spot 10+ minutes later.' },
+    ],
+  },
+  {
+    date: '2026-12-10',
     title: 'Grava site radius 1.5 km',
     entries: [
       { type: 'improvement', description: 'My Home Grava Site Office (Kokapet / Narsingi) now accepts check-in and auto attendance up to 1.5 km from the site (was 800 m).' },
