@@ -4,14 +4,14 @@ import { classifySyncError } from '../../../services/attendance/syncQueue';
 import { OFFICE_LOCATIONS } from '../../../constants';
 
 describe('Grava attendance site', () => {
-  it('allows the site, 605 m and 799 m away, but rejects 801 m away', () => {
+  it('allows the site, 801 m and 1499 m away, but rejects 1501 m away', () => {
     const site = OFFICE_LOCATIONS[0];
     const north = (metres: number) => site.lat + metres / 6371000 * 180 / Math.PI;
     expect(OFFICE_LOCATIONS).toHaveLength(4);
     expect(computeGeofence(17.3975051, 78.3157152, OFFICE_LOCATIONS)?.inside).toBe(true);
-    expect(computeGeofence(north(605), site.lng, OFFICE_LOCATIONS)?.inside).toBe(true);
-    expect(computeGeofence(north(799), site.lng, OFFICE_LOCATIONS)?.inside).toBe(true);
-    expect(computeGeofence(north(801), site.lng, OFFICE_LOCATIONS)?.inside).toBe(false);
+    expect(computeGeofence(north(801), site.lng, OFFICE_LOCATIONS)?.inside).toBe(true);
+    expect(computeGeofence(north(1499), site.lng, OFFICE_LOCATIONS)?.inside).toBe(true);
+    expect(computeGeofence(north(1501), site.lng, OFFICE_LOCATIONS)?.inside).toBe(false);
   });
 });
 
